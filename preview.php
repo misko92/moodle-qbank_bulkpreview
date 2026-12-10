@@ -265,8 +265,14 @@ echo html_writer::start_tag('form', ['action' => '#', 'method' => 'post', 'onsub
 $editreturnurl = (new moodle_url($thispageurl, ['page' => $page]))->out_as_local_url(false);
 $displaynumber = $page * $perpage + 1;
 foreach ($slots as $slot) {
-    $questionhtml = $quba->render_question($slot, $options, (string) $displaynumber);
     $question = $slotquestions[$slot];
+    $questionhtml = helper::rewrite_file_urls(
+        $quba->render_question($slot, $options, (string) $displaynumber),
+        (string) $quba->get_id(),
+        $slot,
+        (int) $question->id,
+        $catcontext->id
+    );
 
     $editlink = '';
     if ($showeditlinks && ($caneditall || question_has_capability_on($question, 'edit'))) {

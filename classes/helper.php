@@ -98,4 +98,26 @@ class helper {
 
         return array_map('intval', array_keys($DB->get_records_sql($sql, $params, $limitfrom, $limitnum)));
     }
+
+    /**
+     * Point the file URLs of a question rendered from an unsaved usage at the preview file route.
+     *
+     * The page renders from an in-memory question usage, so its file URLs carry a made-up usage id
+     * that question_pluginfile() cannot find, and images in question text or feedback come back 404.
+     * This rewrites ".../<component>/<filearea>/<qubaid>/<slot>/..." to the outside-an-attempt form
+     * ".../<component>/<filearea>/preview/<previewcontextid>/core_question/<questionid>/...", which core
+     * serves through core_question_question_preview_pluginfile() after a login and capability check.
+     *
+     * @param string $html rendered question HTML
+     * @param string $qubaid the usage id used while rendering
+     * @param int $slot the slot the question was rendered in
+     * @param int $questionid the question id
+     * @param int $previewcontextid context the preview happens in (the question bank's context)
+     * @return string
+     */
+    public static function rewrite_file_urls(string $html, string $qubaid, int $slot, int $questionid,
+            int $previewcontextid): string {
+        $pattern = '~(/pluginfile\.php/\d+/[a-z0-9_]+/[a-z0-9_]+/)' . preg_quote($qubaid, '~') . '/' . $slot . '/~';
+        return preg_replace($pattern, '${1}preview/' . $previewcontextid . '/core_question/' . $questionid . '/', $html);
+    }
 }

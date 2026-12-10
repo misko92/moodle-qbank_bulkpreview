@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'qbank_bulkpreview';
-$plugin->version   = 2026082903;
+$plugin->version   = 2026121000;
 $plugin->requires  = 2026041000;
 $plugin->supported = [502, 503];
 $plugin->maturity  = MATURITY_STABLE;
-$plugin->release   = '1.0.0';
+$plugin->release   = '1.0.1';
