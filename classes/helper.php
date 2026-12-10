@@ -115,8 +115,13 @@ class helper {
      * @param int $previewcontextid context the preview happens in (the question bank's context)
      * @return string
      */
-    public static function rewrite_file_urls(string $html, string $qubaid, int $slot, int $questionid,
-            int $previewcontextid): string {
+    public static function rewrite_file_urls(
+        string $html,
+        string $qubaid,
+        int $slot,
+        int $questionid,
+        int $previewcontextid
+    ): string {
         $pattern = '~(/pluginfile\.php/\d+/[a-z0-9_]+/[a-z0-9_]+/)' . preg_quote($qubaid, '~') . '/' . $slot . '/~';
         return preg_replace($pattern, '${1}preview/' . $previewcontextid . '/core_question/' . $questionid . '/', $html);
     }

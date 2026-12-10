@@ -128,9 +128,13 @@ final class helper_test extends \advanced_testcase {
             . '<img src="https://example.com/pluginfile.php/71/question/questiontext/Ab3xYz/11/209/other.png">';
         $out = helper::rewrite_file_urls($html, 'Ab3xYz', 10, 208, 55);
         $this->assertStringContainsString(
-            '/pluginfile.php/71/question/questiontext/preview/55/core_question/208/208/graph.png', $out);
+            '/pluginfile.php/71/question/questiontext/preview/55/core_question/208/208/graph.png',
+            $out
+        );
         $this->assertStringContainsString(
-            '/pluginfile.php/71/qtype_multichoice/correctfeedback/preview/55/core_question/208/208/f.pdf', $out);
+            '/pluginfile.php/71/qtype_multichoice/correctfeedback/preview/55/core_question/208/208/f.pdf',
+            $out
+        );
         // Another slot is left alone.
         $this->assertStringContainsString('/question/questiontext/Ab3xYz/11/209/other.png', $out);
     }
